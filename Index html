@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藝文典藏｜文史筆記與書法珍藏</title>
+  <!-- 防止載入時亮暗色閃爍 (FOUC) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-hover: #fcfbf9;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #e2e0d8;
+      --accent: #8c3b2b;
+      --accent-soft: rgba(140, 59, 43, 0.1);
+      --tag-bg: #f1efe9;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141517;
+      --surface: #1e2024;
+      --surface-hover: #25282e;
+      --text: #e6e8eb;
+      --muted: #9aa2ac;
+      --border: #2f333a;
+      --accent: #e07a5f;
+      --accent-soft: rgba(224, 122, 95, 0.14);
+      --tag-bg: #282c33;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .ext-icon {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--muted);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .status {
+      color: var(--muted);
+      padding: 2rem 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>藝文典藏</h1>
+        <p class="subtitle">文史典籍檢索與歷代書法墨跡數位索引</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="切換深淺色主題"></button>
+    </header>
+
+    <nav id="categoryTabs" class="tabs" role="tablist" aria-label="資源分類"></nav>
+    <main id="content" role="tabpanel">
+      <p class="status">載入典藏資料中...</p>
+    </main>
+  </div>
+
+  <script>
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const tabsEl = document.getElementById('categoryTabs');
+    const contentEl = document.getElementById('content');
+
+    let categoriesData = [];
+    let activeSlug = 'all';
+
+    // 1. 暗色模式切換
+    function syncThemeButton() {
+      const isDark = rootEl.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️ 亮色模式' : '🌙 暗色模式';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeButton();
+    });
+    syncThemeButton();
+
+    // 2. HTML 逸出與 URL 協定檢查（防範 XSS）
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function safeUrl(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl, window.location.origin);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '#';
+      } catch {
+        return '#';
+      }
+    }
+
+    // 3. 渲染分類頁籤與卡片網格
+    function renderTabs() {
+      const tabs = [{ slug: 'all', category: '全部典藏' }, ...categoriesData];
+      tabsEl.innerHTML = tabs.map(t => `
+        <button
+          class="tab"
+          role="tab"
+          type="button"
+          data-slug="${escapeHTML(t.slug)}"
+          aria-selected="${activeSlug === t.slug}"
+        >${escapeHTML(t.category)}</button>
+      `).join('');
+    }
+
+    function renderCards() {
+      const filtered = activeSlug === 'all'
+        ? categoriesData
+        : categoriesData.filter(c => c.slug === activeSlug);
+
+      if (!filtered.length) {
+        contentEl.innerHTML = '<p class="status">目前無符合的分類資料。</p>';
+        return;
+      }
+
+      contentEl.innerHTML = filtered.map(group => `
+        <section class="section-block">
+          <h2 class="section-title">${escapeHTML(group.category)}</h2>
+          <div class="grid">
+            ${group.items.map(item => `
+              <a class="card" href="${escapeHTML(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="card-header">
+                    <span class="card-title">${escapeHTML(item.name)}</span>
+                    <span class="ext-icon" aria-hidden="true">↗</span>
+                  </div>
+                  <p class="card-desc">${escapeHTML(item.desc)}</p>
+                </div>
+                <div class="tags">
+                  ${(item.tags || []).map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join('')}
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      activeSlug = btn.dataset.slug;
+      renderTabs();
+      renderCards();
+    });
+
+    // 4. 讀取 data/links.json
+    async function init() {
+      try {
+        const res = await fetch('./data/links.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        categoriesData = await res.json();
+        renderTabs();
+        renderCards();
+      } catch (err) {
+        contentEl.innerHTML = `<p class="status">讀取 data/links.json 失敗（${escapeHTML(err.message)}），請確認透過 HTTP 伺服器開啟。</p>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
