@@ -145,7 +145,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
       gap: 1rem;
     }
 
@@ -333,16 +333,16 @@
       renderCards();
     });
 
-    // 4. 讀取 data/links.json
+    // 4. 讀取 links.json
     async function init() {
       try {
-        const res = await fetch('./data/links.json');
+        const res = await fetch('./links.json');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         categoriesData = await res.json();
         renderTabs();
         renderCards();
       } catch (err) {
-        contentEl.innerHTML = `<p class="status">讀取 data/links.json 失敗（${escapeHTML(err.message)}），請確認透過 HTTP 伺服器開啟。</p>`;
+        contentEl.innerHTML = `<p class="status">讀取 links.json 失敗（${escapeHTML(err.message)}），請確認透過 HTTP 伺服器開啟。</p>`;
       }
     }
 
